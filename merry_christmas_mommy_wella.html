@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Mommy Wella</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (serif) & Lora (readable literary serif/sans vibe) + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pine: '#143326',
+            'pine-dark': '#0D2219',
+            'pine-light': '#1E4A37',
+            cranberry: '#8B1E24',
+            'cranberry-dark': '#6B151A',
+            cream: '#FAF6F0',
+            'cream-deep': '#F2EAE0',
+            gold: '#D4AF37',
+            'gold-soft': '#E6CA6B',
+            charcoal: '#2B2B2B',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle twinkle animation for fairy lights and stars */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    .twinkle {
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    .twinkle-delay-1 { animation-delay: 0.7s; }
+    .twinkle-delay-2 { animation-delay: 1.4s; }
+    .twinkle-delay-3 { animation-delay: 2.1s; }
+
+    /* Soft floating animation for the hero star */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Festive bouncing arrows pointing toward the letter button */
+    @keyframes pointLeftBounce {
+      0%, 100% { transform: translateX(0px) rotate(-3deg); }
+      50% { transform: translateX(8px) rotate(2deg); }
+    }
+    @keyframes pointRightBounce {
+      0%, 100% { transform: translateX(0px) rotate(3deg); }
+      50% { transform: translateX(-8px) rotate(-2deg); }
+    }
+    @keyframes pointDownBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(6px); }
+    }
+    .arrow-point-left {
+      animation: pointLeftBounce 1.35s ease-in-out infinite;
+    }
+    .arrow-point-right {
+      animation: pointRightBounce 1.35s ease-in-out infinite;
+    }
+    .arrow-point-down {
+      animation: pointDownBounce 1.35s ease-in-out infinite;
+    }
+
+    /* Gentle swinging animation for polaroids clipped on Christmas lights */
+    @keyframes swingGentle {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+    @keyframes swingGentleReverse {
+      0%, 100% { transform: rotate(3deg); }
+      50% { transform: rotate(-3deg); }
+    }
+    .swing-polaroid-1 {
+      transform-origin: top center;
+      animation: swingGentle 4.8s ease-in-out infinite;
+    }
+    .swing-polaroid-2 {
+      transform-origin: top center;
+      animation: swingGentleReverse 5.4s ease-in-out infinite;
+    }
+    .swing-polaroid-3 {
+      transform-origin: top center;
+      animation: swingGentle 5.1s ease-in-out infinite 0.5s;
+    }
+    .swing-polaroid-4 {
+      transform-origin: top center;
+      animation: swingGentleReverse 4.9s ease-in-out infinite 0.8s;
+    }
+    .swing-polaroid-1:hover,
+    .swing-polaroid-2:hover,
+    .swing-polaroid-3:hover,
+    .swing-polaroid-4:hover {
+      animation-play-state: paused;
+    }
+
+    /* LED bulb glow animation along the header string */
+    @keyframes ledPulse {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.92);
+        filter: brightness(0.85);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.16);
+        filter: brightness(1.35);
+      }
+    }
+    .led-bulb {
+      position: relative;
+      width: 11px;
+      height: 16px;
+      border-radius: 50% 50% 45% 45% / 60% 60% 35% 35%;
+      animation: ledPulse 2.4s ease-in-out infinite;
+    }
+    .led-bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 5px;
+      border-radius: 1px;
+      background: #2b2416;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+    }
+    .led-gold {
+      background: radial-gradient(circle at 35% 30%, #fff6cc 0%, #f5d77f 45%, #d4af37 100%);
+      box-shadow: 0 0 12px rgba(245, 215, 127, 0.95), 0 0 24px rgba(212, 175, 55, 0.6);
+    }
+    .led-warm {
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #faf6f0 50%, #e6ca6b 100%);
+      box-shadow: 0 0 12px rgba(250, 246, 240, 0.9), 0 0 22px rgba(230, 202, 107, 0.55);
+    }
+    .led-red {
+      background: radial-gradient(circle at 35% 30%, #ffb3b8 0%, #d6454e 50%, #8b1e24 100%);
+      box-shadow: 0 0 12px rgba(214, 69, 78, 0.95), 0 0 24px rgba(139, 30, 36, 0.65);
+    }
+    .led-green {
+      background: radial-gradient(circle at 35% 30%, #b8f2d0 0%, #34a86b 55%, #143326 100%);
+      box-shadow: 0 0 12px rgba(52, 168, 107, 0.9), 0 0 22px rgba(52, 168, 107, 0.5);
+    }
+
+    /* 3D Flip Card Styling */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Gift Box Lid Pop Animation */
+    .gift-lid {
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+      transform-origin: left bottom;
+    }
+    .gift-box.opened .gift-lid {
+      transform: translate(-18px, -78px) rotate(-32deg);
+    }
+    .gift-box:not(.opened):hover .gift-lid {
+      transform: translateY(-4px);
+    }
+
+    /* Hidden message reveal */
+    .gift-message {
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gift-message.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Sparkle burst particles */
+    @keyframes sparkleFly {
+      0% {
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(180deg);
+        opacity: 0;
+      }
+    }
+    .sparkle-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: sparkleFly 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Delicate double gold border for stationery */
+    .stationery-shadow {
+      box-shadow:
+        0 20px 50px -15px rgba(13, 34, 25, 0.45),
+        0 8px 20px -10px rgba(13, 34, 25, 0.3);
+    }
+
+    /* Background paper grain feel */
+    .cream-paper {
+      background-color: #FAF6F0;
+      background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-pine text-charcoal font-serif antialiased selection:bg-gold/30 selection:text-pine overflow-x-hidden">
+
+  <!-- Gentle Falling Snow Canvas -->
+  <canvas
+    id="snow-canvas"
+    class="fixed inset-0 w-full h-full pointer-events-none z-10"
+    aria-hidden="true"
+  ></canvas>
+
+  <!-- Subtle Fairy Lights String along the very top -->
+  <div class="fixed top-0 left-0 right-0 z-20 pointer-events-none flex justify-between px-4 sm:px-10">
+    <div class="w-full h-[2px] bg-gold/25 relative flex justify-around items-center">
+      <span class="w-2 h-2 rounded-full bg-gold-soft shadow-[0_0_10px_#E6CA6B] twinkle"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-cream shadow-[0_0_8px_#FAF6F0] twinkle twinkle-delay-1 mt-1"></span>
+      <span class="w-2 h-2 rounded-full bg-gold shadow-[0_0_10px_#D4AF37] twinkle twinkle-delay-2"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-cranberry shadow-[0_0_8px_#D65C63] twinkle twinkle-delay-3 mt-1"></span>
+      <span class="w-2 h-2 rounded-full bg-gold-soft shadow-[0_0_10px_#E6CA6B] twinkle"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-cream shadow-[0_0_8px_#FAF6F0] twinkle twinkle-delay-2 mt-1 hidden sm:inline-block"></span>
+      <span class="w-2 h-2 rounded-full bg-gold shadow-[0_0_10px_#D4AF37] twinkle twinkle-delay-1 hidden sm:inline-block"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-gold-soft shadow-[0_0_8px_#E6CA6B] twinkle twinkle-delay-3 mt-1 hidden md:inline-block"></span>
+      <span class="w-2 h-2 rounded-full bg-cream shadow-[0_0_10px_#FAF6F0] twinkle hidden md:inline-block"></span>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       1. HERO SECTION
+       ========================================== -->
+  <header class="relative z-20 min-h-[92vh] flex flex-col items-center justify-center px-6 py-24 text-center overflow-hidden">
+    <!-- Subtle warm radial glow behind hero text -->
+    <div
+      class="absolute inset-0 pointer-events-none"
+      style="background: radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.14) 0%, rgba(20, 51, 38, 0) 62%);"
+    ></div>
+
+    <!-- Hero Title & Greeting -->
+    <div class="relative max-w-3xl mx-auto mb-10 sm:mb-12">
+      <!-- Floating Star Emblem -->
+      <div class="float-slow inline-flex items-center justify-center mb-5" aria-hidden="true">
+        <svg class="w-12 h-12 text-gold-soft drop-shadow-[0_0_16px_rgba(212,175,55,0.65)]" viewBox="0 0 48 48" fill="currentColor">
+          <path d="M24 3l5.7 13.4L44 17.8l-11 9.5 3.3 14.2L24 33.8l-12.3 7.7L15 27.3 4 17.8l14.3-1.4L24 3z"/>
+        </svg>
+      </div>
+
+      <p class="font-sans uppercase tracking-[0.28em] text-xs sm:text-sm text-gold-soft/90 mb-3">
+        A Holiday Keepsake For You
+      </p>
+      <h1 id="letter-modal-title" class="font-display text-4xl sm:text-6xl md:text-7xl text-cream font-semibold tracking-tight leading-tight">
+        Merry Christmas, <span class="italic text-gold-soft">Mommy Wella</span>
+      </h1>
+      <p class="font-serif italic text-cream/80 text-base sm:text-xl max-w-xl mx-auto mt-4 leading-relaxed">
+        Thank you for every sacrifice, every prayer, and every moment you stood beside us.
+      </p>
+    </div>
+
+      <!-- Smooth-Scroll CTA Button with Christmas Arrows -->
+      <div class="relative flex flex-col items-center">
+        <!-- Mobile / small-screen top arrow -->
+        <div class="sm:hidden flex items-center gap-1.5 text-gold-soft font-sans text-[11px] uppercase tracking-[0.2em] mb-2 arrow-point-down" aria-hidden="true">
+          <span>Read me</span>
+          <svg class="w-5 h-5 drop-shadow-[0_0_8px_rgba(212,175,55,0.65)]" viewBox="0 0 36 28" fill="none">
+            <path d="M18 2V21M18 21L9 12M18 21L27 12" stroke="url(#candyDown)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="candyDown" x1="18" y1="2" x2="18" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F5E199"/>
+                <stop offset="0.5" stop-color="#D6454E"/>
+                <stop offset="1" stop-color="#FAF6F0"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 sm:gap-5">
+          <!-- Left Christmas Candy-Cane Arrow -->
+          <div class="hidden sm:flex items-center gap-1.5 arrow-point-left select-none" aria-hidden="true">
+            <span class="font-sans text-[11px] uppercase tracking-[0.18em] text-gold-soft font-semibold whitespace-nowrap">Open!</span>
+            <svg class="w-11 h-8 drop-shadow-[0_0_10px_rgba(212,175,55,0.55)]" viewBox="0 0 56 36" fill="none">
+              <path d="M4 18H44M44 18L31 6M44 18L31 30" stroke="#FAF6F0" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 18H44M44 18L31 6M44 18L31 30" stroke="#D6454E" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+              <circle cx="8" cy="10" r="2.2" fill="#F5E199"/>
+            </svg>
+          </div>
+
+          <button
+            type="button"
+            onclick="openLetterModal()"
+            class="group inline-flex items-center gap-2.5 bg-cranberry hover:bg-cranberry-dark text-cream font-sans text-sm sm:text-base font-medium px-8 py-4 rounded-full border-2 border-gold/75 shadow-[0_10px_30px_rgba(139,30,36,0.55),0_0_24px_rgba(212,175,55,0.28)] hover:shadow-[0_14px_36px_rgba(212,175,55,0.45)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+          >
+            <svg class="w-5 h-5 text-gold-soft" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <span>Open Your Christmas Letter</span>
+          </button>
+
+          <!-- Right Christmas Candy-Cane Arrow -->
+          <div class="hidden sm:flex items-center gap-1.5 arrow-point-right select-none" aria-hidden="true">
+            <svg class="w-11 h-8 drop-shadow-[0_0_10px_rgba(212,175,55,0.55)]" viewBox="0 0 56 36" fill="none">
+              <path d="M52 18H12M12 18L25 6M12 18L25 30" stroke="#FAF6F0" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M52 18H12M12 18L25 6M12 18L25 30" stroke="#D6454E" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+              <circle cx="48" cy="10" r="2.2" fill="#F5E199"/>
+            </svg>
+            <span class="font-sans text-[11px] uppercase tracking-[0.18em] text-gold-soft font-semibold whitespace-nowrap">Tap here</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Swinging Polaroid String clipped on Christmas lights in the header -->
+    <div class="relative w-full max-w-5xl mx-auto mt-14 sm:mt-16 pt-2 pb-4 px-2">
+      <!-- Curved Christmas Light Wire + Clothespins aligned along the curve -->
+      <div class="relative w-full">
+        <svg class="w-full h-14 sm:h-16 text-gold/60 pointer-events-none block" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 0 14 Q 250 74 500 32 T 1000 14" stroke="currentColor" stroke-width="2.2" fill="none" />
+        </svg>
+
+        <!-- Glowing LED Bulbs draped along the curved string -->
+        <div class="pointer-events-none absolute inset-x-3 sm:inset-x-6 top-1 h-14 flex items-start justify-between z-10" aria-hidden="true">
+          <span class="led-bulb led-gold mt-2" style="animation-delay: 0s;"></span>
+          <span class="led-bulb led-red mt-7" style="animation-delay: 0.3s;"></span>
+          <span class="led-bulb led-warm mt-10" style="animation-delay: 0.6s;"></span>
+          <span class="led-bulb led-green mt-7" style="animation-delay: 0.9s;"></span>
+          <span class="led-bulb led-gold mt-3.5" style="animation-delay: 1.2s;"></span>
+          <span class="led-bulb led-red mt-5.5" style="animation-delay: 1.5s;"></span>
+          <span class="led-bulb led-warm mt-6" style="animation-delay: 1.8s;"></span>
+          <span class="led-bulb led-gold mt-4.5" style="animation-delay: 2.1s;"></span>
+          <span class="led-bulb led-green mt-7.5" style="animation-delay: 0.45s;"></span>
+          <span class="led-bulb led-red mt-9" style="animation-delay: 1.05s;"></span>
+          <span class="led-bulb led-warm mt-5.5" style="animation-delay: 1.65s;"></span>
+          <span class="led-bulb led-gold mt-2" style="animation-delay: 2.25s;"></span>
+        </div>
+      </div>
+
+      <!-- 4 Clipped Polaroid Photos aligned to the wire dips -->
+      <div class="relative -mt-9 sm:-mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 items-start justify-items-center">
+        <!-- Clipped Polaroid 1 -->
+        <div class="swing-polaroid-1 relative flex flex-col items-center w-full max-w-[165px] mt-1 md:mt-2">
+          <!-- Wooden clothespin gripping both the string and the polaroid -->
+          <div class="relative z-20 flex flex-col items-center -mb-2.5" aria-hidden="true">
+            <div class="w-4 h-7 rounded-[2px] bg-gradient-to-b from-[#D2AE76] via-[#B88E52] to-[#8C6634] border border-[#6E4F26] shadow-md flex flex-col items-center justify-center">
+              <span class="w-3 h-1.5 rounded-[1px] bg-stone-400 border border-stone-600 shadow-inner"></span>
+            </div>
+            <div class="w-1.5 h-2 -mt-0.5 bg-[#7A582C] rounded-b-sm"></div>
+          </div>
+          <div class="bg-white p-2 pb-3 rounded-sm shadow-[0_14px_30px_rgba(0,0,0,0.38)] border border-gold/40 w-full">
+            <label for="kids-photo-input" class="group relative block w-full aspect-square rounded-[2px] border border-dashed border-pine/30 hover:border-gold bg-cream-deep/70 overflow-hidden cursor-pointer flex items-center justify-center transition-colors" title="Click to add photo">
+              <img id="kids-photo-preview" src="https://placehold.co/400x400/143326/FAF6F0?text=Kids+Photo" alt="When we were just kids" onerror="this.src='https://placehold.co/400x400/143326/FAF6F0?text=Kids+Photo'" class="w-full h-full object-cover" />
+              <div id="kids-photo-placeholder" class="hidden flex-col items-center justify-center text-center px-2">
+                <svg class="w-6 h-6 text-pine/50 group-hover:text-cranberry transition-colors mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span class="font-sans text-[10px] font-medium text-pine/80">Add photo</span>
+              </div>
+              <input id="kids-photo-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'kids-photo-preview', 'kids-photo-placeholder')" />
+            </label>
+            <p class="font-serif italic text-[11px] text-center text-pine/90 mt-2 truncate">When we were kids</p>
+          </div>
+        </div>
+
+        <!-- Clipped Polaroid 2 -->
+        <div class="swing-polaroid-2 relative flex flex-col items-center w-full max-w-[165px] mt-1 md:mt-5">
+          <!-- Wooden clothespin gripping both the string and the polaroid -->
+          <div class="relative z-20 flex flex-col items-center -mb-2.5" aria-hidden="true">
+            <div class="w-4 h-7 rounded-[2px] bg-gradient-to-b from-[#D2AE76] via-[#B88E52] to-[#8C6634] border border-[#6E4F26] shadow-md flex flex-col items-center justify-center">
+              <span class="w-3 h-1.5 rounded-[1px] bg-stone-400 border border-stone-600 shadow-inner"></span>
+            </div>
+            <div class="w-1.5 h-2 -mt-0.5 bg-[#7A582C] rounded-b-sm"></div>
+          </div>
+          <div class="bg-white p-2 pb-3 rounded-sm shadow-[0_14px_30px_rgba(0,0,0,0.38)] border border-gold/40 w-full">
+            <label for="family-photo-input" class="group relative block w-full aspect-square rounded-[2px] border border-dashed border-pine/30 hover:border-gold bg-cream-deep/70 overflow-hidden cursor-pointer flex items-center justify-center transition-colors" title="Click to add photo">
+              <img id="family-photo-preview" src="https://placehold.co/400x400/8B1E24/FAF6F0?text=By+My+Side" alt="Me and Mommy Wella" onerror="this.src='https://placehold.co/400x400/8B1E24/FAF6F0?text=By+My+Side'" class="w-full h-full object-cover" />
+              <div id="family-photo-placeholder" class="hidden flex-col items-center justify-center text-center px-2">
+                <svg class="w-6 h-6 text-pine/50 group-hover:text-cranberry transition-colors mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span class="font-sans text-[10px] font-medium text-pine/80">Add photo</span>
+              </div>
+              <input id="family-photo-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'family-photo-preview', 'family-photo-placeholder')" />
+            </label>
+            <p class="font-serif italic text-[11px] text-center text-pine/90 mt-2 truncate">By my side</p>
+          </div>
+        </div>
+
+        <!-- Clipped Polaroid 3 -->
+        <div class="swing-polaroid-3 relative flex flex-col items-center w-full max-w-[165px] mt-1 md:mt-4">
+          <!-- Wooden clothespin gripping both the string and the polaroid -->
+          <div class="relative z-20 flex flex-col items-center -mb-2.5" aria-hidden="true">
+            <div class="w-4 h-7 rounded-[2px] bg-gradient-to-b from-[#D2AE76] via-[#B88E52] to-[#8C6634] border border-[#6E4F26] shadow-md flex flex-col items-center justify-center">
+              <span class="w-3 h-1.5 rounded-[1px] bg-stone-400 border border-stone-600 shadow-inner"></span>
+            </div>
+            <div class="w-1.5 h-2 -mt-0.5 bg-[#7A582C] rounded-b-sm"></div>
+          </div>
+          <div class="bg-white p-2 pb-3 rounded-sm shadow-[0_14px_30px_rgba(0,0,0,0.38)] border border-gold/40 w-full">
+            <label for="abby-photo-input" class="group relative block w-full aspect-square rounded-[2px] border border-dashed border-pine/30 hover:border-gold bg-cream-deep/70 overflow-hidden cursor-pointer flex items-center justify-center transition-colors" title="Click to add photo">
+              <img id="abby-photo-preview" src="https://placehold.co/400x400/1E4A37/E6CA6B?text=Childhood" alt="Childhood memory with Mommy Wella" onerror="this.src='https://placehold.co/400x400/1E4A37/E6CA6B?text=Childhood'" class="w-full h-full object-cover" />
+              <div id="abby-photo-placeholder" class="hidden flex-col items-center justify-center text-center px-2">
+                <svg class="w-6 h-6 text-pine/50 group-hover:text-cranberry transition-colors mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span class="font-sans text-[10px] font-medium text-pine/80">Add photo</span>
+              </div>
+              <input id="abby-photo-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'abby-photo-preview', 'abby-photo-placeholder')" />
+            </label>
+            <p class="font-serif italic text-[11px] text-center text-pine/90 mt-2 truncate">Childhood days</p>
+          </div>
+        </div>
+
+        <!-- Clipped Polaroid 4 -->
+        <div class="swing-polaroid-4 relative flex flex-col items-center w-full max-w-[165px] mt-1 md:mt-2">
+          <!-- Wooden clothespin gripping both the string and the polaroid -->
+          <div class="relative z-20 flex flex-col items-center -mb-2.5" aria-hidden="true">
+            <div class="w-4 h-7 rounded-[2px] bg-gradient-to-b from-[#D2AE76] via-[#B88E52] to-[#8C6634] border border-[#6E4F26] shadow-md flex flex-col items-center justify-center">
+              <span class="w-3 h-1.5 rounded-[1px] bg-stone-400 border border-stone-600 shadow-inner"></span>
+            </div>
+            <div class="w-1.5 h-2 -mt-0.5 bg-[#7A582C] rounded-b-sm"></div>
+          </div>
+          <div class="bg-white p-2 pb-3 rounded-sm shadow-[0_14px_30px_rgba(0,0,0,0.38)] border border-gold/40 w-full">
+            <label for="treasure-photo-input" class="group relative block w-full aspect-square rounded-[2px] border border-dashed border-pine/30 hover:border-gold bg-cream-deep/70 overflow-hidden cursor-pointer flex items-center justify-center transition-colors" title="Click to add photo">
+              <img id="treasure-photo-preview" src="https://placehold.co/400x400/6B151A/E6CA6B?text=Grateful" alt="Me and Mommy Wella childhood memory" onerror="this.src='https://placehold.co/400x400/6B151A/E6CA6B?text=Grateful'" class="w-full h-full object-cover" />
+              <div id="treasure-photo-placeholder" class="hidden flex-col items-center justify-center text-center px-2">
+                <svg class="w-6 h-6 text-pine/50 group-hover:text-cranberry transition-colors mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span class="font-sans text-[10px] font-medium text-pine/80">Add photo</span>
+              </div>
+              <input id="treasure-photo-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'treasure-photo-preview', 'treasure-photo-placeholder')" />
+            </label>
+            <p class="font-serif italic text-[11px] text-center text-pine/90 mt-2 truncate">Forever grateful</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. HEARTFELT LETTER MODAL (HIDDEN BY DEFAULT)
+       ========================================== -->
+  <div
+    id="letter-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-pine-dark/80 backdrop-blur-sm opacity-0 transition-opacity duration-300"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="letter-modal-title"
+    onclick="handleModalBackdrop(event)"
+  >
+    <div
+      id="letter-modal-panel"
+      class="w-full max-w-3xl max-h-[90vh] overflow-y-auto transform scale-95 translate-y-4 transition-all duration-300 rounded-2xl"
+    >
+      <!-- Outer Cream Stationery Card -->
+      <article class="cream-paper rounded-2xl p-2.5 sm:p-4 stationery-shadow relative">
+        <!-- Close Button -->
+        <button
+          type="button"
+          onclick="closeLetterModal()"
+          aria-label="Close letter"
+          class="absolute top-5 right-5 sm:top-7 sm:right-7 z-20 w-9 h-9 rounded-full bg-cream-deep hover:bg-cranberry text-pine hover:text-cream border border-gold/50 flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+
+        <!-- Inner Delicate Gold Border -->
+        <div class="border border-gold/60 rounded-xl px-6 py-10 sm:px-14 sm:py-16 relative">
+          <!-- Corner decorative dots -->
+          <span class="absolute top-3 left-3 w-2 h-2 border-t border-l border-gold"></span>
+          <span class="absolute top-3 right-3 w-2 h-2 border-t border-r border-gold"></span>
+          <span class="absolute bottom-3 left-3 w-2 h-2 border-b border-l border-gold"></span>
+          <span class="absolute bottom-3 right-3 w-2 h-2 border-b border-r border-gold"></span>
+
+          <!-- Holly Icon Header -->
+          <div class="flex flex-col items-center text-center mb-8 sm:mb-10">
+            <svg class="w-10 h-10 mb-3" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <!-- Holly leaves -->
+              <path d="M24 26C19 20 12 18 8 22C11 26 11 30 10 34C15 33 20 31 24 26Z" fill="#1E4A37"/>
+              <path d="M24 26C29 20 36 18 40 22C37 26 37 30 38 34C33 33 28 31 24 26Z" fill="#143326"/>
+              <!-- Cranberries -->
+              <circle cx="24" cy="24" r="3.4" fill="#8B1E24"/>
+              <circle cx="21" cy="28" r="2.8" fill="#A6262D"/>
+              <circle cx="27" cy="28" r="2.8" fill="#8B1E24"/>
+              <circle cx="23.2" cy="23" r="0.8" fill="#FAF6F0" opacity="0.65"/>
+            </svg>
+            <p class="font-sans uppercase tracking-[0.22em] text-[11px] text-cranberry font-semibold">
+              From Us To You
+            </p>
+            <h2 class="font-display text-3xl sm:text-4xl text-pine mt-2 font-semibold">
+              Dear Mommy Wella,
+            </h2>
+          </div>
+
+          <!-- Letter Body -->
+          <div class="space-y-5 text-base sm:text-[1.08rem] leading-[1.85] text-charcoal font-serif">
+            <p>
+              As another Christmas arrives, naa gihapon ka sa among kilid. Words will never truly be enough to measure how deeply grateful we are for everything you have done for us throughout our whole lives.
+            </p>
+            <p>
+              Ever since we were kids, you have always been on our side. Katong sauna nga nanganak si Mommy ni Zyan, we had nowhere to go, pero ikaw ang ni-stand as our parents, our auntie, and our family. Imo ming gi-alagaan even though busy pud ka sa imong life. The days we spent sa balay ni Papalo will always be treasured in my heart, and tanan kahago nimo sa pag-take care namo dili og dili gyud mahawa sa akong heart.
+            </p>
+            <p>
+              Tapos katong nagka-meet mo ni Uncle David, I was so happy for you. At last, nakakita na gyud ka og true love para sa imoha, and by all means, you deserve everything good that this world can offer. Bisag niadto naka sa gawas, nag-sige gihapon ka og support namo. Even though naa pud moy mga problems nga gi-face diha, wala gihapon mi nawala sa imong huna-huna.
+            </p>
+            <p>
+              And when Abby was born, our cousin and your daughter, I was truly so happy for you. Seeing you become a mom to such a sweet blessing warmed my heart so much, and bisan layo ta, your presence is still felt here every single day.
+            </p>
+            <p>
+              This Christmas, I pray that God blesses you, Uncle David, and Abby with good health, peace of mind, and overflowing joy. Thank you for never giving up on us, Mommy Wella. I promise I will always make you proud.
+            </p>
+          </div>
+
+          <!-- Letter Sign-Off -->
+          <div class="mt-10 sm:mt-12 pt-6 border-t border-gold/30 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p class="font-serif italic text-charcoal/80 text-base">Merry Christmas, Mommy Wella! I love you always.</p>
+              <p class="font-display text-2xl sm:text-3xl text-pine mt-1">With love, Myle</p>
+            </div>
+            <div class="font-sans text-xs tracking-widest uppercase text-gold font-semibold">
+              Always Beside You
+            </div>
+          </div>
+
+          <!-- Bottom Close Button for convenience on mobile -->
+          <div class="mt-8 text-center">
+            <button
+              type="button"
+              onclick="closeLetterModal()"
+              class="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.2em] text-pine/80 hover:text-cranberry border border-gold/50 hover:border-cranberry/50 rounded-full px-5 py-2.5 transition-colors cursor-pointer"
+            >
+              Close Letter
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       3. INTERACTIVE GRATITUDE CARDS
+       ========================================== -->
+  <section id="thank-you" class="relative z-20 px-5 sm:px-8 py-16 sm:py-24">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+        <p class="font-sans uppercase tracking-[0.25em] text-[11px] text-gold-soft mb-3">
+          Little Notes of Gratitude
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl text-cream font-semibold">
+          Our Little Ways of Saying Thank You
+        </h2>
+        <p class="font-sans text-sm sm:text-base text-cream/75 mt-3">
+          Tap or click each card to open a small note from our hearts.
+        </p>
+      </div>
+
+      <!-- 4 Responsive Flip Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <button
+          type="button"
+          class="flip-card perspective-1000 w-full h-96 text-left focus:outline-none focus:ring-2 focus:ring-gold rounded-2xl cursor-pointer group"
+          onclick="toggleCard(this)"
+          aria-label="Flip card: Your Endless Support"
+        >
+          <div class="flip-card-inner relative w-full h-full">
+            <!-- Front -->
+            <div class="flip-card-front absolute inset-0 rounded-2xl bg-pine-light border border-gold/40 p-6 flex flex-col items-center justify-center text-center shadow-lg group-hover:border-gold transition-colors">
+              <div class="w-12 h-12 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center mb-4 text-gold-soft">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                </svg>
+              </div>
+              <h3 class="font-display text-xl text-cream font-semibold">Your Endless Support</h3>
+              <p class="font-sans text-[11px] uppercase tracking-[0.2em] text-gold-soft/80 mt-4">Tap to open</p>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back absolute inset-0 rounded-2xl cream-paper border border-gold p-4 flex flex-col justify-between shadow-xl">
+              <div>
+                <p class="font-sans text-[10px] uppercase tracking-[0.22em] text-cranberry font-semibold mb-2">01 &bull; Support</p>
+                <!-- Card 1 Photo Slot (replace src="", remove "hidden" on img, add "hidden" on placeholder div to hardcode) -->
+                <div class="mb-3" onclick="event.stopPropagation()">
+                  <label for="card1-photo-input" class="relative block w-full h-32 rounded-lg border-2 border-dashed border-pine/25 hover:border-gold bg-cream-deep/60 overflow-hidden cursor-pointer flex items-center justify-center transition-colors">
+                    <img id="card1-photo-preview" src="https://placehold.co/500x300/143326/FAF6F0?text=Support" alt="Support photo" onerror="this.src='https://placehold.co/500x300/143326/FAF6F0?text=Support'" class="w-full h-full object-cover" />
+                    <div id="card1-photo-placeholder" class="hidden flex-col items-center justify-center text-center px-2">
+                      <svg class="w-5 h-5 text-pine/50 mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                      </svg>
+                      <span class="font-sans text-[10px] font-medium text-pine/75">Click to add photo</span>
+                    </div>
+                    <input id="card1-photo-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'card1-photo-preview', 'card1-photo-placeholder')" />
+                  </label>
+                </div>
+                <p class="font-serif text-[13px] leading-relaxed text-charcoal">
+                  Salamat kaayo sa imong walay hunong nga pagtabang sa among eskwela, adlaw-adlaw nga needs, ug sa matag lakang padulong sa among mga damgo. Everything we are building stands on your kindness.
+                </p>
+              </div>
+              <p class="font-sans text-[10px] text-pine/60 italic text-right">Tap to close</p>
+            </div>
+          </div>
+        </button>
+
+        <!-- Card 2 -->
+        <button
+          type="button"
+          class="flip-card perspective-1000 w-full h-96 text-left focus:outline-none focus:ring-2 focus:ring-gold rounded-2xl cursor-pointer group"
+          onclick="toggleCard(this)"
+          aria-label="Flip card: Always Present"
+        >
+          <div class="flip-card-inner relative w-full h-full">
+            <!-- Front -->
+            <div class="flip-card-front absolute inset-0 rounded-2xl bg-cranberry border border-gold/40 p-6 flex flex-col items-center justify-center text-center shadow-lg group-hover:border-gold transition-colors">
+              <div class="w-12 h-12 rounded-full bg-cream/15 border border-gold/40 flex items-center justify-center mb-4 text-gold-soft">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <h3 class="font-display text-xl text-cream font-semibold">Always Present</h3>
+              <p class="font-sans text-[11px] uppercase tracking-[0.2em] text-gold-soft/90 mt-4">Tap to open</p>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back absolute inset-0 rounded-2xl cream-paper border border-gold p-4 flex flex-col justify-between shadow-xl">
+              <div>
+                <p class="font-sans text-[10px] uppercase tracking-[0.22em] text-cranberry font-semibold mb-2">02 &bull; Presence</p>
+                <!-- Card 2 Photo Slot -->
+                <div class="mb-3" onclick="event.stopPropagation()">
+                  <label for="card2-photo-input" class="relative block w-full h-32 rounded-lg border-2 border-dashed border-pine/25 hover:border-gold bg-cream-deep/60 overflow-hidden cursor-pointer flex items-center justify-center transition-colors">
+                    <img id="card2-photo-preview" src="https://placehold.co/500x300/8B1E24/FAF6F0?text=Presence" alt="Presence photo" onerror="this.src='https://placehold.co/500x300/8B1E24/FAF6F0?text=Presence'" class="w-full h-full object-cover" />
+                    <div id="card2-photo-placeholder" class="hidden flex-col items-center justify-center text-center px-2">
+                      <svg class="w-5 h-5 text-pine/50 mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                      </svg>
+                      <span class="font-sans text-[10px] font-medium text-pine/75">Click to add photo</span>
+                    </div>
+                    <input id="card2-photo-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'card2-photo-preview', 'card2-photo-placeholder')" />
+                  </label>
+                </div>
+                <p class="font-serif text-[13px] leading-relaxed text-charcoal">
+                  Bisag layo ka sa gawas, wala gyud namo ma-feel nga nawala ka sa among kilid. Your care, check-ins, and quiet love make us feel like naa ra gyud ka pirme sa among tabi.
+                </p>
+              </div>
+              <p class="font-sans text-[10px] text-pine/60 italic text-right">Tap to close</p>
+            </div>
+          </div>
+        </button>
+
+        <!-- Card 3 -->
+        <button
+          type="button"
+          class="flip-card perspective-1000 w-full h-96 text-left focus:outline-none focus:ring-2 focus:ring-gold rounded-2xl cursor-pointer group"
+          onclick="toggleCard(this)"
+          aria-label="Flip card: Our Inspiration"
+        >
+          <div class="flip-card-inner relative w-full h-full">
+            <!-- Front -->
+            <div class="flip-card-front absolute inset-0 rounded-2xl bg-pine-light border border-gold/40 p-6 flex flex-col items-center justify-center text-center shadow-lg group-hover:border-gold transition-colors">
+              <div class="w-12 h-12 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center mb-4 text-gold-soft">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                </svg>
+              </div>
+              <h3 class="font-display text-xl text-cream font-semibold">Our Inspiration</h3>
+              <p class="font-sans text-[11px] uppercase tracking-[0.2em] text-gold-soft/80 mt-4">Tap to open</p>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back absolute inset-0 rounded-2xl cream-paper border border-gold p-4 flex flex-col justify-between shadow-xl">
+              <div>
+                <p class="font-sans text-[10px] uppercase tracking-[0.22em] text-cranberry font-semibold mb-2">03 &bull; Strength</p>
+                <!-- Card 3 Photo Slot -->
+                <div class="mb-3" onclick="event.stopPropagation()">
+                  <label for="card3-photo-input" class="relative block w-full h-32 rounded-lg border-2 border-dashed border-pine/25 hover:border-gold bg-cream-deep/60 overflow-hidden cursor-pointer flex items-center justify-center transition-colors">
+                    <img id="card3-photo-preview" src="https://placehold.co/500x300/1E4A37/E6CA6B?text=Strength" alt="Inspiration photo" onerror="this.src='https://placehold.co/500x300/1E4A37/E6CA6B?text=Strength'" class="w-full h-full object-cover" />
+                    <div id="card3-photo-placeholder" class="hidden flex-col items-center justify-center text-center px-2">
+                      <svg class="w-5 h-5 text-pine/50 mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                      </svg>
+                      <span class="font-sans text-[10px] font-medium text-pine/75">Click to add photo</span>
+                    </div>
+                    <input id="card3-photo-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'card3-photo-preview', 'card3-photo-placeholder')" />
+                  </label>
+                </div>
+                <p class="font-serif text-[13px] leading-relaxed text-charcoal">
+                  Bilib kaayo mi sa imong kalig-on, sa imong kahago, ug sa imong malumo nga kasing-kasing. Watching how lovingly you give inspires us to be better every single day.
+                </p>
+              </div>
+              <p class="font-sans text-[10px] text-pine/60 italic text-right">Tap to close</p>
+            </div>
+          </div>
+        </button>
+
+        <!-- Card 4 -->
+        <button
+          type="button"
+          class="flip-card perspective-1000 w-full h-96 text-left focus:outline-none focus:ring-2 focus:ring-gold rounded-2xl cursor-pointer group"
+          onclick="toggleCard(this)"
+          aria-label="Flip card: From All of Us"
+        >
+          <div class="flip-card-inner relative w-full h-full">
+            <!-- Front -->
+            <div class="flip-card-front absolute inset-0 rounded-2xl bg-cranberry border border-gold/40 p-6 flex flex-col items-center justify-center text-center shadow-lg group-hover:border-gold transition-colors">
+              <div class="w-12 h-12 rounded-full bg-cream/15 border border-gold/40 flex items-center justify-center mb-4 text-gold-soft">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+              </div>
+              <h3 class="font-display text-xl text-cream font-semibold">From All of Us</h3>
+              <p class="font-sans text-[11px] uppercase tracking-[0.2em] text-gold-soft/90 mt-4">Tap to open</p>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back absolute inset-0 rounded-2xl cream-paper border border-gold p-4 flex flex-col justify-between shadow-xl">
+              <div>
+                <p class="font-sans text-[10px] uppercase tracking-[0.22em] text-cranberry font-semibold mb-2">04 &bull; Together</p>
+                <!-- Card 4 Photo Slot -->
+                <div class="mb-3" onclick="event.stopPropagation()">
+                  <label for="card4-photo-input" class="relative block w-full h-32 rounded-lg border-2 border-dashed border-pine/25 hover:border-gold bg-cream-deep/60 overflow-hidden cursor-pointer flex items-center justify-center transition-colors">
+                    <img id="card4-photo-preview" src="https://placehold.co/500x300/6B151A/E6CA6B?text=Together" alt="From all of us photo" onerror="this.src='https://placehold.co/500x300/6B151A/E6CA6B?text=Together'" class="w-full h-full object-cover" />
+                    <div id="card4-photo-placeholder" class="hidden flex-col items-center justify-center text-center px-2">
+                      <svg class="w-5 h-5 text-pine/50 mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                      </svg>
+                      <span class="font-sans text-[10px] font-medium text-pine/75">Click to add photo</span>
+                    </div>
+                    <input id="card4-photo-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'card4-photo-preview', 'card4-photo-placeholder')" />
+                  </label>
+                </div>
+                <p class="font-serif text-[13px] leading-relaxed text-charcoal">
+                  Gikan sa akoa ug sa akong mga igsoon: daghang salamat, Mommy Wella. Nag-ampo mi pirme para sa imong maayong panglawas, kalipay, ug kalinaw, karon ug sa umaabot nga mga tuig.
+                </p>
+              </div>
+              <p class="font-sans text-[10px] text-pine/60 italic text-right">Tap to close</p>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       4. INTERACTIVE CHRISTMAS GIFT SECTION
+       ========================================== -->
+  <section id="gift" class="relative z-20 px-5 sm:px-8 py-16 sm:py-24">
+    <div class="max-w-2xl mx-auto text-center">
+      <p class="font-sans uppercase tracking-[0.25em] text-[11px] text-gold-soft mb-3">
+        A Small Holiday Surprise
+      </p>
+      <h2 class="font-display text-3xl sm:text-4xl text-cream font-semibold mb-3">
+        One Last Gift For You
+      </h2>
+      <p id="gift-instruction" class="font-sans text-sm sm:text-base text-cream/75 mb-12">
+        Tap the Christmas gift box to open your special message.
+      </p>
+
+      <!-- Gift Box Stage -->
+      <div class="relative flex flex-col items-center justify-center min-h-[210px]">
+        <!-- Sparkles container -->
+        <div id="sparkle-container" class="absolute inset-0 pointer-events-none flex items-center justify-center"></div>
+
+        <!-- Clickable CSS Gift Box -->
+        <button
+          id="gift-box-btn"
+          type="button"
+          onclick="openGift()"
+          class="gift-box relative w-40 h-36 sm:w-44 sm:h-40 focus:outline-none focus:ring-2 focus:ring-gold rounded-lg cursor-pointer group"
+          aria-label="Open Christmas gift box"
+        >
+          <!-- Gift Lid -->
+          <div class="gift-lid relative z-20 w-[108%] -left-[4%] h-10 bg-cranberry rounded-t-md rounded-b-sm border border-gold/40 shadow-md flex items-center justify-center">
+            <!-- Vertical gold ribbon on lid -->
+            <div class="w-6 h-full bg-gradient-to-b from-gold-soft to-gold shadow-inner"></div>
+            <!-- Bow -->
+            <div class="absolute -top-6 flex items-end justify-center gap-0.5 pointer-events-none">
+              <div class="w-8 h-6 border-4 border-gold rounded-full -rotate-12 bg-gold/20"></div>
+              <div class="w-3.5 h-3.5 rounded-full bg-gold-soft border border-gold -mx-2 z-10 shadow-sm"></div>
+              <div class="w-8 h-6 border-4 border-gold rounded-full rotate-12 bg-gold/20"></div>
+            </div>
+          </div>
+
+          <!-- Gift Base -->
+          <div class="relative z-10 w-full h-28 bg-cranberry-dark rounded-b-lg border border-gold/30 shadow-[0_18px_40px_rgba(0,0,0,0.45)] flex items-center justify-center overflow-hidden">
+            <!-- Vertical gold ribbon -->
+            <div class="w-6 h-full bg-gradient-to-b from-gold to-[#B59228]"></div>
+            <!-- Horizontal subtle gold band -->
+            <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-4 bg-gold/20"></div>
+          </div>
+        </button>
+
+        <!-- Hidden Message Card (Revealed on Click) -->
+        <div
+          id="gift-message"
+          class="gift-message opacity-0 translate-y-6 scale-95 pointer-events-none mt-8 w-full max-w-xl mx-auto"
+        >
+          <div class="cream-paper rounded-2xl p-2 stationery-shadow">
+            <div class="border border-gold/70 rounded-xl px-5 py-6 sm:px-8 sm:py-8">
+              <p class="font-sans uppercase tracking-[0.24em] text-[10px] text-cranberry font-semibold mb-4">
+                &#10022; A Video Greeting For You &#10022;
+              </p>
+
+              <!-- Interactive Video Greeting Slot -->
+              <!-- To hardcode your video later, replace src="" on the <video> tag below (e.g., src="christmas-greeting.mp4"), remove "hidden" from it, and add "hidden" to the placeholder label. -->
+              <div class="relative w-full aspect-video rounded-xl overflow-hidden border-2 border-dashed border-pine/30 hover:border-gold bg-cream-deep/70 transition-colors flex items-center justify-center">
+                <video
+                  id="greeting-video-preview"
+                  src="greeting.mp4"
+                  controls
+                  playsinline
+                  class="w-full h-full object-cover bg-black"
+                ></video>
+
+                <label
+                  id="greeting-video-placeholder"
+                  for="greeting-video-input"
+                  class="hidden group absolute inset-0 flex flex-col items-center justify-center text-center px-4 cursor-pointer"
+                  title="Click to add your video greeting"
+                >
+                  <div class="w-14 h-14 rounded-full bg-cranberry/10 group-hover:bg-cranberry/20 border border-cranberry/30 flex items-center justify-center mb-3 transition-colors">
+                    <svg class="w-7 h-7 text-cranberry ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                  <span class="font-sans text-sm font-medium text-pine group-hover:text-cranberry transition-colors">
+                    Click to add your video greeting
+                  </span>
+                  <span class="font-sans text-xs text-charcoal/60 mt-1">
+                    MP4, MOV, or WebM
+                  </span>
+                  <input
+                    id="greeting-video-input"
+                    type="file"
+                    accept="video/*"
+                    class="hidden"
+                    onchange="handleVideoUpload(event)"
+                  />
+                </label>
+              </div>
+
+              <p class="font-serif italic text-base sm:text-lg leading-relaxed text-pine mt-5">
+                “You are our greatest blessing this Christmas and every year. May your holidays be filled with the same warmth, peace, and joy you have always given us.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       5. CLOSING FOOTER
+       ========================================== -->
+  <footer class="relative z-20 border-t border-gold/20 bg-pine-dark/70 px-6 py-14 text-center">
+    <div class="max-w-2xl mx-auto flex flex-col items-center">
+      <!-- Cozy Minimalist Wreath Motif -->
+      <div class="flex items-center justify-center gap-3 mb-5" aria-hidden="true">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold-soft twinkle"></span>
+        <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="15" stroke="#1E4A37" stroke-width="5"/>
+          <circle cx="24" cy="24" r="15" stroke="#D4AF37" stroke-width="0.9" stroke-dasharray="3 4"/>
+          <circle cx="24" cy="9" r="2.6" fill="#8B1E24"/>
+          <circle cx="20.5" cy="10.2" r="2" fill="#A6262D"/>
+          <circle cx="27.5" cy="10.2" r="2" fill="#A6262D"/>
+          <circle cx="24" cy="39" r="1.5" fill="#D4AF37"/>
+        </svg>
+        <span class="w-1.5 h-1.5 rounded-full bg-gold-soft twinkle twinkle-delay-2"></span>
+      </div>
+
+      <h3 class="font-display text-2xl sm:text-3xl text-cream font-medium">
+        Merry Christmas &amp; Happy New Year, <span class="italic text-gold-soft">Mommy Wella!</span>
+      </h3>
+      <p class="font-serif italic text-cream/80 text-base mt-2">
+        With all our love and gratitude, always.
+      </p>
+
+      <div class="flex items-center gap-2 mt-6 text-gold-soft/60 text-xs font-sans tracking-[0.2em] uppercase">
+        <span class="twinkle">&#10022;</span>
+        <span>Made with love for you</span>
+        <span class="twinkle twinkle-delay-1">&#10022;</span>
+      </div>
+
+      <!-- Subtle Setup Button for the Sender -->
+      <button
+        type="button"
+        onclick="openPhotoGuideModal()"
+        class="mt-6 inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.18em] text-gold-soft/80 hover:text-cream border border-gold/30 hover:border-gold/70 rounded-full px-4 py-2 transition-colors cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        <span>Photo &amp; Video Checklist</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       PHOTO & VIDEO CHECKLIST MODAL (FOR SENDER)
+       ========================================== -->
+  <div
+    id="photo-guide-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-pine-dark/85 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="photo-guide-title"
+    onclick="if(event.target.id==='photo-guide-modal') closePhotoGuideModal()"
+  >
+    <div class="cream-paper w-full max-w-xl rounded-2xl p-6 sm:p-8 stationery-shadow border border-gold/60 relative text-left max-h-[88vh] overflow-y-auto">
+      <button
+        type="button"
+        onclick="closePhotoGuideModal()"
+        aria-label="Close checklist"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream-deep hover:bg-cranberry text-pine hover:text-cream border border-gold/40 flex items-center justify-center cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <p class="font-sans text-[10px] uppercase tracking-[0.22em] text-cranberry font-semibold">Before Sending</p>
+      <h3 id="photo-guide-title" class="font-display text-2xl text-pine font-semibold mt-1">
+        How Your Photos &amp; Video Appear
+      </h3>
+      <p class="font-sans text-xs sm:text-sm text-charcoal/80 mt-2 leading-relaxed">
+        Put <strong>index.html</strong> and these exact files inside the <strong>same folder</strong>. No code editing needed if you rename your files to match:
+      </p>
+
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-sans text-xs">
+        <div class="bg-white/80 border border-gold/30 rounded-lg p-3">
+          <p class="font-semibold text-pine mb-1.5">Header Polaroids (4)</p>
+          <ul class="space-y-1 text-charcoal/85 font-mono text-[11px]">
+            <li>1. kids.jpg</li>
+            <li>2. side.jpg</li>
+            <li>3. childhood.jpg</li>
+            <li>4. grateful.jpg</li>
+          </ul>
+        </div>
+        <div class="bg-white/80 border border-gold/30 rounded-lg p-3">
+          <p class="font-semibold text-pine mb-1.5">4 Cards + Gift Video</p>
+          <ul class="space-y-1 text-charcoal/85 font-mono text-[11px]">
+            <li>Card 1: card1.jpg</li>
+            <li>Card 2: card2.jpg</li>
+            <li>Card 3: card3.jpg</li>
+            <li>Card 4: card4.jpg</li>
+            <li>Gift: greeting.mp4</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-4 bg-pine/5 border border-pine/15 rounded-lg p-3 font-sans text-xs text-charcoal/85 space-y-1.5">
+        <p class="font-semibold text-pine">Quick tip:</p>
+        <p>You can also tap any polaroid, card photo box, or the gift video right now to preview your own files on screen.</p>
+      </div>
+
+      <div id="photo-guide-status" class="hidden mt-3 text-center font-sans text-xs text-pine font-medium"></div>
+
+      <div class="mt-5 flex flex-wrap items-center justify-end gap-2.5">
+        <button
+          type="button"
+          onclick="copyFilenameList()"
+          class="font-sans text-xs font-medium px-4 py-2 rounded-full border border-pine/30 text-pine hover:bg-pine/10 cursor-pointer"
+        >
+          Copy File Names
+        </button>
+        <button
+          type="button"
+          onclick="closePhotoGuideModal()"
+          class="font-sans text-xs font-medium px-5 py-2 rounded-full bg-cranberry text-cream hover:bg-cranberry-dark cursor-pointer"
+        >
+          Got It
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       JAVASCRIPT: SNOWFALL, CARDS & GIFT INTERACTION
+       ========================================== -->
+  <script>
+    // Put your image files in the SAME folder as index.html with these exact names:
+    // kids.jpg, side.jpg, childhood.jpg, grateful.jpg, card1.jpg, card2.jpg, card3.jpg, card4.jpg
+    // And put your video in the same folder as greeting.mp4
+    const SAVED_PHOTOS = {
+      'kids-photo-preview': 'kids.jpg',
+      'family-photo-preview': 'side.jpg',
+      'abby-photo-preview': 'childhood.jpg',
+      'treasure-photo-preview': 'grateful.jpg',
+      'card1-photo-preview': 'card1.jpg',
+      'card2-photo-preview': 'card2.jpg',
+      'card3-photo-preview': 'card3.jpg',
+      'card4-photo-preview': 'card4.jpg',
+    };
+
+    Object.entries(SAVED_PHOTOS).forEach(([id, url]) => {
+      if (!url) return;
+      const img = document.getElementById(id);
+      if (img) img.src = url;
+    });
+
+    // 0. Letter Modal Open / Close Controls
+    function openLetterModal() {
+      const modal = document.getElementById('letter-modal');
+      const panel = document.getElementById('letter-modal-panel');
+      if (!modal || !panel) return;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+
+      requestAnimationFrame(() => {
+        modal.classList.remove('opacity-0');
+        panel.classList.remove('scale-95', 'translate-y-4');
+        panel.classList.add('scale-100', 'translate-y-0');
+      });
+    }
+
+    function closeLetterModal() {
+      const modal = document.getElementById('letter-modal');
+      const panel = document.getElementById('letter-modal-panel');
+      if (!modal || !panel) return;
+
+      modal.classList.add('opacity-0');
+      panel.classList.remove('scale-100', 'translate-y-0');
+      panel.classList.add('scale-95', 'translate-y-4');
+      document.body.classList.remove('overflow-hidden');
+
+      setTimeout(() => {
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+      }, 300);
+    }
+
+    function handleModalBackdrop(event) {
+      if (event.target && event.target.id === 'letter-modal') {
+        closeLetterModal();
+      }
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        const modal = document.getElementById('letter-modal');
+        if (modal && !modal.classList.contains('hidden')) {
+          closeLetterModal();
+        }
+      }
+    });
+
+    // 0b. Photo Upload Preview (reusable for all polaroid slots)
+    function handlePhotoUpload(event, previewId, placeholderId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const preview = document.getElementById(previewId);
+        const placeholder = document.getElementById(placeholderId);
+        if (preview && placeholder) {
+          preview.src = e.target.result;
+          preview.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // 0c. Video Greeting Upload Preview
+    function handleVideoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const video = document.getElementById('greeting-video-preview');
+      const placeholder = document.getElementById('greeting-video-placeholder');
+      if (video && placeholder) {
+        const videoURL = URL.createObjectURL(file);
+        video.src = videoURL;
+        video.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      }
+    }
+
+    // 0d. Photo & Video Checklist Modal Controls
+    function openPhotoGuideModal() {
+      const modal = document.getElementById('photo-guide-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closePhotoGuideModal() {
+      const modal = document.getElementById('photo-guide-modal');
+      if (!modal) return;
+      modal.classList.add('opacity-0');
+      setTimeout(() => {
+        modal.classList.remove('flex', 'opacity-0');
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }, 150);
+    }
+
+    function copyFilenameList() {
+      const list = 'kids.jpg, side.jpg, childhood.jpg, grateful.jpg, card1.jpg, card2.jpg, card3.jpg, card4.jpg, greeting.mp4';
+      const status = document.getElementById('photo-guide-status');
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = list;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (status) {
+          status.textContent = 'Copied all 9 filenames to your clipboard!';
+          status.classList.remove('hidden');
+        }
+      } catch (err) {
+        if (status) {
+          status.textContent = list;
+          status.classList.remove('hidden');
+        }
+      }
+    }
+
+    // 1. Flip Card Toggle
+    function toggleCard(cardEl) {
+      cardEl.classList.toggle('flipped');
+    }
+
+    // 2. Interactive Gift Box + Golden Sparkle Burst
+    let giftOpened = false;
+    function openGift() {
+      const box = document.getElementById('gift-box-btn');
+      const message = document.getElementById('gift-message');
+      const instruction = document.getElementById('gift-instruction');
+
+      if (!giftOpened) {
+        giftOpened = true;
+        box.classList.add('opened');
+        createSparkles();
+
+        setTimeout(() => {
+          message.classList.add('revealed');
+          if (instruction) {
+            instruction.textContent = 'From our family to yours, Merry Christmas!';
+          }
+        }, 320);
+      } else {
+        // Allow re-triggering sparkles if tapped again
+        createSparkles();
+      }
+    }
+
+    function createSparkles() {
+      const container = document.getElementById('sparkle-container');
+      const colors = ['#D4AF37', '#F5E199', '#FAF6F0', '#E6CA6B', '#C94C53'];
+      const symbols = ['✦', '•', '✧', '⋆'];
+
+      for (let i = 0; i < 24; i++) {
+        const particle = document.createElement('span');
+        particle.className = 'sparkle-particle';
+        const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.35;
+        const distance = 75 + Math.random() * 95;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 35;
+
+        particle.style.setProperty('--tx', `${tx}px`);
+        particle.style.setProperty('--ty', `${ty}px`);
+        particle.style.color = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.fontSize = `${10 + Math.random() * 14}px`;
+        particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+        container.appendChild(particle);
+
+        setTimeout(() => {
+          particle.remove();
+        }, 1200);
+      }
+    }
+
+    // 3. Subtle, Gentle Falling Snow Animation (HTML5 Canvas)
+    (function initSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let snowflakes = [];
+
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createFlakes() {
+        const count = Math.min(Math.floor(window.innerWidth / 22), 65);
+        snowflakes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.4 + 0.9,
+          speedY: Math.random() * 0.55 + 0.25,
+          speedX: (Math.random() - 0.5) * 0.35,
+          opacity: Math.random() * 0.5 + 0.18,
+          sway: Math.random() * Math.PI * 2,
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (const f of snowflakes) {
+          f.sway += 0.008;
+          f.x += f.speedX + Math.sin(f.sway) * 0.18;
+          f.y += f.speedY;
+
+          if (f.y > height + 6) {
+            f.y = -6;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 6) f.x = -6;
+          if (f.x < -6) f.x = width + 6;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(250, 246, 240, ${f.opacity})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        createFlakes();
+      });
+
+      window.onload = function () {
+        resizeCanvas();
+        createFlakes();
+        draw();
+      };
+    })();
+  </script>
+</body>
+</html>
